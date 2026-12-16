@@ -10,6 +10,10 @@ setelah selesai, unduh `GameBoosterPlus-debug` di bagian Artifacts.
 ## Status fitur
 | Fitur | Status |
 |---|---|
+| My games | Buka game dari aplikasi ini, Game Booster aktif sampai tekan Stop |
+| RAM Booster | Info RAM asli + bersihkan proses latar belakang (sangat terbatas di Android 14+) |
+| Game HUD | Overlay jam, RAM, baterai, suhu, waktu main. Posisi, ukuran, warna bisa diatur |
+| Auto clear & boost | Bersihkan saat game dibuka / tiap 5-15 menit, crosshair otomatis, Jangan Ganggu |
 | Aim assist / crosshair | Overlay asli (izinkan "Tampil di atas aplikasi lain") |
 | Game category settings | Membaca aplikasi di HP, toggle + cari. Berlaku di dalam app ini saja |
 | Key remapping | Profil + pilihan tombol tersimpan. Belum diterapkan ke game (butuh akses sistem/root) |

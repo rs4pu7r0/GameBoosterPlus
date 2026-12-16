@@ -79,6 +79,35 @@ private fun DrawScope.ff() {
     }, Color.White)
 }
 
+private fun DrawScope.play() {
+    val w = size.width
+    drawCircle(Color(0xFF2BB673), w / 2)
+    drawPath(Path().apply {
+        moveTo(w * .38f, w * .28f); lineTo(w * .74f, w * .5f); lineTo(w * .38f, w * .72f); close()
+    }, Color.White)
+}
+
+private fun DrawScope.ram() {
+    val w = size.width
+    drawRoundRect(Color(0xFF7B61E8), Offset(0f, w * .2f), Size(w, w * .6f), CornerRadius(w * .12f))
+    for (i in 0..2) drawRoundRect(Color.White, Offset(w * (.14f + i * .27f), w * .34f), Size(w * .18f, w * .32f), CornerRadius(w * .05f))
+}
+
+private fun DrawScope.hud() {
+    val w = size.width
+    drawRoundRect(Color(0xFF14A3B8), size = size, cornerRadius = CornerRadius(w * .25f))
+    for ((i, h) in listOf(.25f, .5f, .37f).withIndex())
+        drawRoundRect(Color.White, Offset(w * (.22f + i * .22f), w * (.75f - h)), Size(w * .13f, w * h), CornerRadius(w * .05f))
+}
+
+private fun DrawScope.broom() {
+    val w = size.width
+    drawCircle(Color(0xFFF08A24), w / 2)
+    drawArc(Color.White, 30f, 300f, false, Offset(w * .25f, w * .25f), Size(w * .5f, w * .5f),
+        style = Stroke(w * .09f, cap = StrokeCap.Round))
+    drawCircle(Color.White, w * .1f)
+}
+
 @Composable
 private fun Entry(title: String, desc: String, icon: DrawScope.() -> Unit, onClick: () -> Unit) {
     Card {
@@ -102,6 +131,10 @@ fun HomeScreen(go: (Screen) -> Unit) {
     var about by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         TopBar("Game Booster +", null) { MoreMenu(listOf("About" to { about = true })) }
+        Entry("My games", "Open your games with Game Booster turned on.", { play() }) { go(Screen.Games) }
+        Entry("RAM Booster", "Check memory usage and clear background apps.", { ram() }) { go(Screen.Ram) }
+        Entry("Game HUD", "Customize the info shown on the screen while you play.", { hud() }) { go(Screen.Hud) }
+        Entry("Auto clear & boost", "Clear background apps automatically and choose what turns on while playing.", { broom() }) { go(Screen.Auto) }
         Entry("Game controller key remapping", "You can remap the keys of the game controller to other desired keys.",
             { pair("A", "B", Color(0xFFF9CF3F), Color(0xFF38CC8E)) }) { go(Screen.Profiles(false)) }
         Entry("Gamepad Touch Mapping", "Map gamepad input to screen touches so you can control touch-only games with a gamepad.",
@@ -116,6 +149,6 @@ fun HomeScreen(go: (Screen) -> Unit) {
     }
     if (about) AlertDialog({ about = false },
         confirmButton = { TextButton({ about = false }) { Text("OK") } },
-        title = { Text("Game Booster + 1.0") },
+        title = { Text("Game Booster + 1.1") },
         text = { Text("Aim assist works as a real overlay. Key remapping, touch mapping, CPU/GPU and fast-forward only save settings: applying them needs system or root access.") })
 }

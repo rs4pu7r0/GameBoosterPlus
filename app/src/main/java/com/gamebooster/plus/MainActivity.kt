@@ -25,6 +25,10 @@ sealed interface Screen {
     data object ReticleSettings : Screen
     data object FullPreview : Screen
     data object FastForward : Screen
+    data object Games : Screen
+    data object Ram : Screen
+    data object Hud : Screen
+    data object Auto : Screen
 }
 
 class MainActivity : ComponentActivity() {
@@ -52,6 +56,10 @@ class MainActivity : ComponentActivity() {
                         Screen.Aim -> AimScreen(go, back)
                         Screen.ReticleSettings -> ReticleScreen(go, back)
                         Screen.FastForward -> FastForwardScreen(back)
+                        Screen.Games -> GamesScreen(go, back)
+                        Screen.Ram -> RamScreen(back)
+                        Screen.Hud -> HudScreen(back)
+                        Screen.Auto -> AutoScreen(back)
                         Screen.FullPreview -> {}
                     }
                 }
