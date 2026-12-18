@@ -26,6 +26,8 @@ sealed interface Screen {
     data object FullPreview : Screen
     data object FastForward : Screen
     data object Games : Screen
+    data object Gfx : Screen
+    data class GfxGame(val app: AppEntry) : Screen
     data object Ram : Screen
     data object Hud : Screen
     data object Auto : Screen
@@ -57,6 +59,8 @@ class MainActivity : ComponentActivity() {
                         Screen.ReticleSettings -> ReticleScreen(go, back)
                         Screen.FastForward -> FastForwardScreen(back)
                         Screen.Games -> GamesScreen(go, back)
+                        Screen.Gfx -> GfxListScreen(go, back)
+                        is Screen.GfxGame -> GfxGameScreen(s.app, back)
                         Screen.Ram -> RamScreen(back)
                         Screen.Hud -> HudScreen(back)
                         Screen.Auto -> AutoScreen(back)

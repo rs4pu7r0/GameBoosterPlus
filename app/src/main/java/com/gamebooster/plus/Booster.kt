@@ -178,6 +178,7 @@ class BoosterService : Service() {
         startedAt = SystemClock.elapsedRealtime()
         lastClear = startedAt
         running = true
+        Gfx.apply(this, pkg)
 
         if (Store.bool(this, "boost.dnd") && nm.isNotificationPolicyAccessGranted &&
             !Store.has(this, "boost.prevFilter")) {
@@ -197,6 +198,7 @@ class BoosterService : Service() {
         handler.removeCallbacks(tick)
         removeHud()
         running = false
+        Gfx.restore(this)
         val nm = getSystemService(NotificationManager::class.java)
         if (Store.has(this, "boost.prevFilter")) {
             if (nm.isNotificationPolicyAccessGranted)

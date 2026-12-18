@@ -108,6 +108,13 @@ private fun DrawScope.broom() {
     drawCircle(Color.White, w * .1f)
 }
 
+private fun DrawScope.gfx() {
+    val w = size.width
+    drawRoundRect(Color(0xFF8A4FE0), size = size, cornerRadius = CornerRadius(w * .25f))
+    drawRoundRect(Color.White, Offset(w * .2f, w * .25f), Size(w * .6f, w * .5f), CornerRadius(w * .06f), style = Stroke(w * .07f))
+    drawCircle(Color.White, w * .08f, Offset(w * .5f, w * .5f))
+}
+
 @Composable
 private fun Entry(title: String, desc: String, icon: DrawScope.() -> Unit, onClick: () -> Unit) {
     Card {
@@ -132,6 +139,7 @@ fun HomeScreen(go: (Screen) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         TopBar("Game Booster +", null) { MoreMenu(listOf("About" to { about = true })) }
         Entry("My games", "Open your games with Game Booster turned on.", { play() }) { go(Screen.Games) }
+        Entry("GFX Tool", "Set resolution, refresh rate and graphics profile for each game.", { gfx() }) { go(Screen.Gfx) }
         Entry("RAM Booster", "Check memory usage and clear background apps.", { ram() }) { go(Screen.Ram) }
         Entry("Game HUD", "Customize the info shown on the screen while you play.", { hud() }) { go(Screen.Hud) }
         Entry("Auto clear & boost", "Clear background apps automatically and choose what turns on while playing.", { broom() }) { go(Screen.Auto) }
@@ -149,6 +157,6 @@ fun HomeScreen(go: (Screen) -> Unit) {
     }
     if (about) AlertDialog({ about = false },
         confirmButton = { TextButton({ about = false }) { Text("OK") } },
-        title = { Text("Game Booster + 1.1") },
+        title = { Text("Game Booster + 1.2") },
         text = { Text("Aim assist works as a real overlay. Key remapping, touch mapping, CPU/GPU and fast-forward only save settings: applying them needs system or root access.") })
 }

@@ -10,6 +10,7 @@ setelah selesai, unduh `GameBoosterPlus-debug` di bagian Artifacts.
 ## Status fitur
 | Fitur | Status |
 |---|---|
+| GFX Tool | Per game: kunci refresh rate (berjalan otomatis), skala resolusi via perintah ADB, profil FPS/grafis tersimpan |
 | My games | Buka game dari aplikasi ini, Game Booster aktif sampai tekan Stop |
 | RAM Booster | Info RAM asli + bersihkan proses latar belakang (sangat terbatas di Android 14+) |
 | Game HUD | Overlay jam, RAM, baterai, suhu, waktu main. Posisi, ukuran, warna bisa diatur |
